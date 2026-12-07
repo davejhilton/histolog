@@ -138,7 +138,7 @@ dir = ~/.local/state/histolog/scrollback
 keep = 50
 
 # A line that doesn't count. Repeat the key to add more patterns.
-ignore = ^➜ [^ ]+ [^ ]+\$[[:space:]]*$
+ignore = ^➜ [^$]*\$([[:space:]].*)?$
 ```
 
 | Key | Default | Meaning |
@@ -158,16 +158,24 @@ The defaults cover blank lines and the macOS `Last login:` banner. Each
 `ignore` line adds to the list. An empty `ignore =` clears the list,
 defaults included, so you can start over.
 
-Add a pattern for your own prompt so a pane with nothing in it but a prompt
-isn't saved. For a prompt like `➜ mac:foo daveh$`:
+Add a pattern for your own prompt so a pane with only prompts in it isn't
+saved. For a prompt like `➜ mac:foo daveh$`, or `➜ mac:pbx git:develop daveh$`
+inside a git repo:
 
 ```
-ignore = ^➜ [^ ]+ [^ ]+\$[[:space:]]*$
+ignore = ^➜ [^$]*\$([[:space:]].*)?$
 ```
 
-A prompt line with a command after it doesn't match, so any pane where you
-ran something still gets saved. Patterns use
-[Go's regex syntax](https://pkg.go.dev/regexp/syntax).
+This matches a line that starts with `➜ ` and runs up to the first `$`,
+whatever is in between, so it covers the prompt in and out of git repos. The
+`([[:space:]].*)?` part also matches a command typed after the prompt.
+
+So a dump of prompts and commands with no output is skipped, and one with
+any output is saved. Commands that print nothing, like `cd`, don't count as
+output. An output line that starts with `➜ ` and contains a `$` would be
+treated as noise too, which only matters if the dump has nothing else.
+
+Patterns use [Go's regex syntax](https://pkg.go.dev/regexp/syntax).
 
 ## How it works
 
