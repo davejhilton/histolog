@@ -21,7 +21,12 @@ the terminal. A copy just lands on disk first.
 ### 1. Install the binary
 
 ```sh
-cd ~/code/davejhilton/histolog
+go install github.com/davejhilton/histolog@latest
+```
+
+Or, from a clone of this repo:
+
+```sh
 go install .
 ```
 
@@ -159,7 +164,7 @@ The defaults cover blank lines and the macOS `Last login:` banner. Each
 defaults included, so you can start over.
 
 Add a pattern for your own prompt so a pane with only prompts in it isn't
-saved. For a prompt like `➜ mac:foo daveh$`, or `➜ mac:pbx git:develop daveh$`
+saved. For a prompt like `➜ mac:foo daveh$`, or `➜ mac:histolog git:main daveh$`
 inside a git repo:
 
 ```
@@ -292,3 +297,7 @@ shell. Check with `bindkey '\e[9001~'`. It should print `_histolog_clear`.
 
 **The scrollback isn't really cleared.** Make sure the Cmd+K chain ends with
 `chain=clear_screen`.
+
+## License
+
+MIT. See [LICENSE](LICENSE).

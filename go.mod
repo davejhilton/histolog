@@ -1,4 +1,4 @@
-module histolog
+module github.com/davejhilton/histolog
 
 go 1.24.7
 
