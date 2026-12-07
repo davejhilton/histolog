@@ -44,16 +44,12 @@ Ghostty.
 Write the keybinds to a file named `histolog.config` in the same folder as your
 Ghostty config, then include it from that config.
 
-Your config is in one of these folders. Run `ghostty +edit-config` to open
-whichever one Ghostty uses.
-
-- `~/Library/Application Support/com.mitchellh.ghostty/` (macOS)
-- `~/.config/ghostty/`
-
-For example, on macOS:
+Your config is usually in `~/.config/ghostty/`. On macOS it can also be in
+`~/Library/Application Support/com.mitchellh.ghostty/`. Run
+`ghostty +edit-config` to open whichever one Ghostty uses.
 
 ```sh
-histolog init ghostty > ~/Library/Application\ Support/com.mitchellh.ghostty/histolog.config
+histolog init ghostty > ~/.config/ghostty/histolog.config
 ```
 
 Then add this line to your config file (`config.ghostty`, or `config` on
